@@ -29,7 +29,7 @@ jobs:
       attestations: write
       artifact-metadata: write
       security-events: write
-    uses: felddy/reusable-workflows/.github/workflows/container-rescan.yml@v6
+    uses: felddy/reusable-workflows/.github/workflows/container-rescan.yml@v8
     with:
       image-name: felddy/prusa-connect
       tags: '["prerelease","edge"]'
