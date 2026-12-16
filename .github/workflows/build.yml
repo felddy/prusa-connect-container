@@ -86,6 +86,7 @@ jobs:
       build-args: ${{ needs.config.outputs.build-args }}
       scan-severity: CRITICAL,HIGH
       upload-scan-results: true
+      vex-file: .github/openvex.json
 
   ci-gate:
     name: CI Gate

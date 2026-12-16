@@ -29,7 +29,8 @@ jobs:
       attestations: write
       artifact-metadata: write
       security-events: write
-    uses: felddy/reusable-workflows/.github/workflows/container-rescan.yml@v5
+    uses: felddy/reusable-workflows/.github/workflows/container-rescan.yml@v6
     with:
       image-name: felddy/prusa-connect
       tags: '["prerelease","edge"]'
+      vex-file: .github/openvex.json

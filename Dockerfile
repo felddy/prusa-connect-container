@@ -4,8 +4,8 @@
 # source archive, which GitHub reports as the asset's digest. The two move
 # together — Renovate rewrites both when upstream publishes a release — and
 # `ADD --checksum` below fails the build if the archive and the pin disagree.
-ARG PRUSA_CONNECT_VERSION=0.1.0-beta.2
-ARG PRUSA_CONNECT_SHA256=bb0092fe9e78165821d0998665de9fd91311bf7e55ef39dd0b7d97190532c3c4
+ARG PRUSA_CONNECT_VERSION=0.1.0-beta.4
+ARG PRUSA_CONNECT_SHA256=86cf06f7d339ec75950509dca0ae2e816aabb78b3dc3dd50326295ffaba60de5
 
 # Every stage before the runtime runs on the build platform and cross-compiles
 # for the target, so a wide platform matrix never executes under emulation:
@@ -17,7 +17,7 @@ ARG PRUSA_CONNECT_SHA256=bb0092fe9e78165821d0998665de9fd91311bf7e55ef39dd0b7d971
 # The sanctioned build input: the release's own source archive, not a git
 # checkout. Upstream's container doc is explicit that images build from
 # `prusa-connect-<version>-source.tar.gz`.
-FROM --platform=$BUILDPLATFORM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS src
+FROM --platform=$BUILDPLATFORM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS src
 ARG PRUSA_CONNECT_VERSION
 ARG PRUSA_CONNECT_SHA256
 ADD --checksum=sha256:${PRUSA_CONNECT_SHA256} \
@@ -77,7 +77,7 @@ RUN cd extensions/materials/client && pnpm install --frozen-lockfile && pnpm run
 # The Go server and the extension binaries, cross-compiled for the target
 # platform. Host tools (detect-build-tags, compress-app) run natively; only
 # `go build` sees GOOS/GOARCH.
-FROM --platform=$BUILDPLATFORM golang:1.26.11-trixie@sha256:fa340cb59ebeb1d53ac1cccfc334201d938fe5f3458003cccb767096d8e032b8 AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27.5-trixie@sha256:523e75d7317f946a01ec5c2be132f9b54a7440a23c82cc1c05410652921e8001 AS builder
 
 WORKDIR /app
 
@@ -183,7 +183,7 @@ RUN export CGO_ENABLED=0 GOOS="$TARGETOS" GOARCH="$TARGETARCH" GOARM="${TARGETVA
 # so bind mounts chowned for upstream's image work here unchanged.
 FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5 AS distroless
 
-FROM --platform=$BUILDPLATFORM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS rootfs
+FROM --platform=$BUILDPLATFORM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS rootfs
 RUN mkdir -p /staging/etc
 COPY --from=distroless /etc/passwd /etc/group /staging/etc/
 RUN printf 'prusa:x:10001:10001:prusa:/:/sbin/nologin\n' >> /staging/etc/passwd && \

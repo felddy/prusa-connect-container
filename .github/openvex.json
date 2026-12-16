@@ -1,0 +1,64 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/felddy/prusa-connect-container/security/vex/upstream-go-modules-2026-12-16",
+  "author": "Mark Feldhousen",
+  "last_updated": "2026-12-16T17:30:00Z",
+  "statements": [
+    {
+      "impact_statement": "klauspost/compress 1.18.7 is linked into the fractal extension binary transitively via nats-server 2.14.x, which imports only the s2 and flate sub-packages. Neither nats-server nor any first-party package imports github.com/klauspost/compress/zstd (code search of both trees, 2026-12-16), so the vulnerable zstd decoder is not compiled into the binary. Upstream main still pins 1.18.7 in packages/fractal; remove this statement once an upstream release ships klauspost/compress 1.20.2 or later.",
+      "justification": "vulnerable_code_not_present",
+      "products": [
+        {
+          "@id": "pkg:oci/prusa-connect?repository_url=ghcr.io%2Ffelddy%2Fprusa-connect",
+          "subcomponents": [
+            {
+              "@id": "pkg:golang/github.com/klauspost/compress@v1.18.7"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "vulnerability": {
+        "name": "CVE-2026-116591"
+      }
+    },
+    {
+      "impact_statement": "The vulnerable IDNA conversion lives in golang.org/x/net/idna, which nothing in the upstream tree imports: the only first-party x/net imports are the ipv4 and ipv6 multicast socket packages used by mDNS discovery (internal/discovery/socket.go, checked at v0.1.0-beta.4). Hostname conversion in net/http uses the Go toolchain's vendored idna copy, which scanners track under the stdlib rather than this module. Upstream main already requires x/net v0.64.0; remove this statement once the next upstream release ships.",
+      "justification": "vulnerable_code_not_present",
+      "products": [
+        {
+          "@id": "pkg:oci/prusa-connect?repository_url=ghcr.io%2Ffelddy%2Fprusa-connect",
+          "subcomponents": [
+            {
+              "@id": "pkg:golang/golang.org/x/net@v0.63.0"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "vulnerability": {
+        "name": "CVE-2026-97044"
+      }
+    },
+    {
+      "impact_statement": "The excessive-consumption path requires httputil.ReverseProxy forwarding trailers from a malicious backend through the module's HTTP/2 server code. The upstream tree imports neither golang.org/x/net/http2 nor net/http/httputil ReverseProxy anywhere (code search at v0.1.0-beta.4; the only first-party x/net imports are the ipv4 and ipv6 multicast packages), so the vulnerable module code is not compiled into the binary and no proxy path exists to drive it. Upstream main already requires x/net v0.64.0; remove this statement once the next upstream release ships.",
+      "justification": "vulnerable_code_not_present",
+      "products": [
+        {
+          "@id": "pkg:oci/prusa-connect?repository_url=ghcr.io%2Ffelddy%2Fprusa-connect",
+          "subcomponents": [
+            {
+              "@id": "pkg:golang/golang.org/x/net@v0.63.0"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "vulnerability": {
+        "name": "CVE-2026-97047"
+      }
+    }
+  ],
+  "timestamp": "2026-12-16T17:30:00Z",
+  "version": 1
+}
