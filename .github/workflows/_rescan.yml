@@ -33,3 +33,4 @@ jobs:
     with:
       image-name: felddy/prusa-connect
       tags: '["prerelease","edge"]'
+      vex-file: .github/openvex.json
