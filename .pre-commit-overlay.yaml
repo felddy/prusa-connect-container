@@ -11,7 +11,10 @@ repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     hooks:
       # The base's exclude names lockfiles this repository does not carry,
-      # which trips check-useless-excludes; same hook, no exclude.
+      # which trips check-useless-excludes; keep only what exists here.
+      # release-please writes its manifest compact, so --autofix would
+      # reformat it on every release PR and fail the lint gate.
       - id: pretty-format-json
         args:
           - --autofix
+        exclude: ^\.release-please-manifest\.json$
