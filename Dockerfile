@@ -17,7 +17,7 @@ ARG PRUSA_CONNECT_SHA256=86cf06f7d339ec75950509dca0ae2e816aabb78b3dc3dd50326295f
 # The sanctioned build input: the release's own source archive, not a git
 # checkout. Upstream's container doc is explicit that images build from
 # `prusa-connect-<version>-source.tar.gz`.
-FROM --platform=$BUILDPLATFORM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS src
+FROM --platform=$BUILDPLATFORM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS src
 ARG PRUSA_CONNECT_VERSION
 ARG PRUSA_CONNECT_SHA256
 ADD --checksum=sha256:${PRUSA_CONNECT_SHA256} \
@@ -30,7 +30,7 @@ RUN mkdir /src && tar -xzf /prusa-connect-source.tar.gz -C /src --strip-componen
 # below. Stage layout and ordering follow upstream's docker/server/Dockerfile;
 # the node and golang digests are upstream's own pins, so this build uses the
 # toolchains the release was tested with.
-FROM --platform=$BUILDPLATFORM node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS packages-builder
+FROM --platform=$BUILDPLATFORM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS packages-builder
 ENV PNPM_HOME=/pnpm
 ENV PATH="$PNPM_HOME:$PATH"
 ENV HUSKY=0
@@ -183,7 +183,7 @@ RUN export CGO_ENABLED=0 GOOS="$TARGETOS" GOARCH="$TARGETARCH" GOARM="${TARGETVA
 # so bind mounts chowned for upstream's image work here unchanged.
 FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5 AS distroless
 
-FROM --platform=$BUILDPLATFORM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS rootfs
+FROM --platform=$BUILDPLATFORM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS rootfs
 RUN mkdir -p /staging/etc
 COPY --from=distroless /etc/passwd /etc/group /staging/etc/
 RUN printf 'prusa:x:10001:10001:prusa:/:/sbin/nologin\n' >> /staging/etc/passwd && \
