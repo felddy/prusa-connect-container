@@ -77,7 +77,7 @@ RUN cd extensions/materials/client && pnpm install --frozen-lockfile && pnpm run
 # The Go server and the extension binaries, cross-compiled for the target
 # platform. Host tools (detect-build-tags, compress-app) run natively; only
 # `go build` sees GOOS/GOARCH.
-FROM --platform=$BUILDPLATFORM golang:1.27.5-trixie@sha256:523e75d7317f946a01ec5c2be132f9b54a7440a23c82cc1c05410652921e8001 AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27.5-trixie@sha256:9e90ede802d84ae4c908cea5ebd9751386bd5c925d94e51c45b38844341e4e50 AS builder
 
 WORKDIR /app
 
